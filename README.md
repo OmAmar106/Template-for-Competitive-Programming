@@ -230,6 +230,9 @@ This repository contains a collection of Python,CPP code snippets and templates,
     - **HLD**: HLD
     - **FWTH**: FWHT
 
+- **Kotlin**:
+    The repository includes the following code snippets in the Kotlin version:
+
 ## Note:
 Website to convert the .json format to appropriate codes: 
 https://json-to-zip-codes-converter.onrender.com/ (website might take some time to load)
