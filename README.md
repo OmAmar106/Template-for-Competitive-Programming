@@ -233,6 +233,8 @@ This repository contains a collection of Python,CPP code snippets and templates,
 - **Kotlin**:
     The repository includes the following code snippets in the Kotlin version:
 
+    - **CP**: FastIO, with solve function for multiple test cases, with hashing, gcd and lcm snippet.
+
 ## Note:
 Website to convert the .json format to appropriate codes: 
 https://json-to-zip-codes-converter.onrender.com/ (website might take some time to load)

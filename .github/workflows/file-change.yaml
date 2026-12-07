@@ -79,7 +79,11 @@ jobs:
 
               output_dir.mkdir(parents=True, exist_ok=True)
 
-              extension = {"python": "py", "cpp": "cpp"}.get(source.stem, source.stem)
+              extension = {
+                "python": "py", 
+                "cpp": "cpp",
+                "kotlin": "kt"
+              }.get(source.stem, source.stem)
 
               for old_file in output_dir.iterdir():
                   if old_file.is_file() and old_file.suffix == f".{extension}":
