@@ -503,6 +503,11 @@
             "\t\t\tA[i][j] = ((j+1)*A[i-1][j]+(i-j)*A[i-1][j-1])%MOD",
             "\treturn A",
             "",
+            "def cayley(n,k=1):",
+            "\t# number of labelled forest with k components and n nodes",
+            "\t# such that the first k vertices are in different components",
+            "\treturn k*pow(n,n-k-1,MOD)",
+            "",
             "class Factorial:",
             "\tdef __init__(self, N, mod):",
             "\t\tassert(N<mod)",
@@ -580,7 +585,7 @@
             "",
             "Lfac = Factorial(200001,MOD)"
         ],
-        "description": "pnc implementation"
+        "description": "Combinatorics implementation"
     },
     "Number_Theory": {
         "prefix": "numtheory",
