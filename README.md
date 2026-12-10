@@ -53,6 +53,8 @@ This repository contains a collection of Python,CPP code snippets and templates,
         - **Xor Basis**: Returns array of elements such that any element added to the data structure can be made using their combination.
         - **Simplex Bland**: Solves LPP Problems using Simplex Method.
         - **s_lr**: Computer Summation of i**power for l<=i<=r, given power<=3
+        - **berlekamp_massey**: Finds the shortest linear recurrence for a given sequence in O(n^2).
+        - **linear_rec**: Computes the k-th term of a linear recurrence in O(L^2 log k) using polynomial exponentiation.
     - **Sparse Table**: Sparse Table.
     - **SegmentTree(SegmentNode)**: Has Nodes, easier to update.
     - **SegmentTree(SegmentOther)**: Lazy Propogated Segment Tree for all operations.
