@@ -1,92 +1,3 @@
-def solve_quadratic(a, b, c):
-	if a == 0:return None
-	D = b*b - 4*a*c
-	if D < 0:return None
-	s = math.isqrt(D)
-	if s*s != D:return None
-	den = 2*a
-	if den == 0:return None
-	x1, r1 = divmod(-b + s, den)
-	x2, r2 = divmod(-b - s, den)
-	if r1!=0 or r2!=0:return None
-	return (x1, x2)
-
-def solve_cubic(a, b, c, d):
-	if a == 0:return None
-	roots = []
-	for x in range(-math.isqrt(abs(d)) - 1, math.isqrt(abs(d)) + 2):
-		if a*x*x*x + b*x*x + c*x + d == 0:
-			roots.append(x)
-	return tuple(roots) if roots else None
-
-def compute_rank(A):
-	EPS = 1e-9
-	A = [row[:] for row in A]
-	n = len(A)
-	m = len(A[0])
-	rank = 0
-	row_selected = [False] * n
-	for i in range(m):
-		j = 0
-		while j < n:
-			if not row_selected[j] and abs(A[j][i]) > EPS:
-				break
-			j += 1
-		if j != n:
-			rank += 1
-			row_selected[j] = True
-			for p in range(i + 1, m):
-				A[j][p] /= A[j][i]
-			for k in range(n):
-				if k != j and abs(A[k][i]) > EPS:
-					for p in range(i + 1, m):
-						A[k][p] -= A[j][p] * A[k][i]
-	return rank
-
-class XorBasis:
-	def __init__(self,A=[]):
-		self.reduced_base = {}
-		self.how = {}
-		self.base = {}
-		for i in A:
-			self.add(i)
-	def max(self):
-		base = self.base; reduced_base = self.reduced_base
-		how = self.how
-		x = 0;tmp = 0;ans=[]
-		for j in sorted(reduced_base, reverse=True):
-			if not x & (1 << j):
-				x ^= reduced_base[j]
-				tmp ^= how[j]
-				ans.append(base[j])
-		# xor of these elements return the max element
-		return ans
-	def make(self,k):
-		# returns True if can make x with these elements
-		reduced_base = self.reduced_base
-		for j in range(k.bit_length()-1,-1,-1):
-			if ((1<<j)&k):
-				if j in reduced_base:
-					k ^= reduced_base[j]
-				else:
-					return False
-		return k==0
-	def add(self,a):
-		# adds a to the basis
-		reduced_base = self.reduced_base
-		how = self.how;base = self.base
-		tmp = 0
-		while a:
-			b = a.bit_length() - 1
-			if b in reduced_base:
-				a ^= reduced_base[b]
-				tmp ^= how[b]
-			else:
-				reduced_base[b] = a
-				how[b] = tmp | (1 << len(base))
-				base[b] = a
-				break
-
 def simplex_bland(c, A, b, frac=False):
 	# maximize ci.xi
 	# given ai.xi <= bi and xi >= 0
@@ -168,6 +79,149 @@ def simplex_bland(c, A, b, frac=False):
 		for i in range(m):
 			x[B[i]] = T[i][-1]
 		return x[:n], T[-1][-1]
+
+def solve_quadratic(a, b, c):
+	if a == 0:return None
+	D = b*b - 4*a*c
+	if D < 0:return None
+	s = math.isqrt(D)
+	if s*s != D:return None
+	den = 2*a
+	if den == 0:return None
+	x1, r1 = divmod(-b + s, den)
+	x2, r2 = divmod(-b - s, den)
+	if r1!=0 or r2!=0:return None
+	return (x1, x2)
+
+def solve_cubic(a, b, c, d):
+	if a == 0:return None
+	roots = []
+	for x in range(-math.isqrt(abs(d)) - 1, math.isqrt(abs(d)) + 2):
+		if a*x*x*x + b*x*x + c*x + d == 0:
+			roots.append(x)
+	return tuple(roots) if roots else None
+
+def compute_rank(A):
+	EPS = 1e-9
+	A = [row[:] for row in A]
+	n = len(A)
+	m = len(A[0])
+	rank = 0
+	row_selected = [False] * n
+	for i in range(m):
+		j = 0
+		while j < n:
+			if not row_selected[j] and abs(A[j][i]) > EPS:
+				break
+			j += 1
+		if j != n:
+			rank += 1
+			row_selected[j] = True
+			for p in range(i + 1, m):
+				A[j][p] /= A[j][i]
+			for k in range(n):
+				if k != j and abs(A[k][i]) > EPS:
+					for p in range(i + 1, m):
+						A[k][p] -= A[j][p] * A[k][i]
+	return rank
+
+def berlekamp_massey(s,MOD=10**9 + 7):
+	# for first n terms of a sequence
+	# it returns the coeffecient such that
+	# s[i] = re[0]*s[i-1]+re[1]*s[i-2]... %MOD
+	# in O(n2)
+	n = len(s)
+	L,m = 0,0
+	C,B,T = [0]*(n+1),[0]*(n+1),[]
+	C[0],B[0] = 1,1
+	b = 1
+	for i in range(n):
+		m += 1
+		d = s[i]%MOD
+		for j in range(1,L+1):
+			d = (d+C[j]*s[i-j]) % MOD
+		if not d:
+			continue
+		T = C[:]
+		coef = (d*pow(b,MOD-2,MOD))%MOD
+		for j in range(m,n):
+			C[j] = (C[j]-coef*B[j-m])%MOD
+		if 2*L>i:
+			continue
+		L = i+1-L
+		B,b,m = T[:],d,0
+	return [-C[i]%MOD for i in range(1,L+1)]
+
+def linear_rec(S,tr,k,MOD=10**9 + 7):
+	# given first n terms of a sequence (S)
+	# and tr gotten from berlekamp massey
+	# returns kth value (0 based index) in the sequence
+	n = len(S)
+	def combine(a,b):
+		res = [0]*(2*n+1)
+		for i in range(n+1):
+			for j in range(n+1):
+				res[i+j] = (res[i+j]+a[i]*b[j])%MOD
+		for i in range(2*n,n,-1):
+			for j in range(n):
+				res[i-1-j] = (res[i-1-j]+res[i]*tr[j])%MOD
+		return res[:n+1]
+	pol,e = [0]*(n+1), [0]*(n+1)
+	pol[0],e[1] = 1,1
+	k += 1
+	while k:
+		if k&1:
+			pol = combine(pol,e)
+		e = combine(e,e)
+		k >>= 1
+	res = 0
+	for i in range(n):
+		res = (res+pol[i+1]*S[i])%MOD
+	return res
+
+class XorBasis:
+	def __init__(self,A=[]):
+		self.reduced_base = {}
+		self.how = {}
+		self.base = {}
+		for i in A:
+			self.add(i)
+	def max(self):
+		base = self.base; reduced_base = self.reduced_base
+		how = self.how
+		x = 0;tmp = 0;ans=[]
+		for j in sorted(reduced_base, reverse=True):
+			if not x & (1 << j):
+				x ^= reduced_base[j]
+				tmp ^= how[j]
+				ans.append(base[j])
+		# xor of these elements return the max element
+		return ans
+	def make(self,k):
+		# returns True if can make x with these elements
+		reduced_base = self.reduced_base
+		for j in range(k.bit_length()-1,-1,-1):
+			if ((1<<j)&k):
+				if j in reduced_base:
+					k ^= reduced_base[j]
+				else:
+					return False
+		return k==0
+	def add(self,a):
+		# adds a to the basis
+		reduced_base = self.reduced_base
+		how = self.how;base = self.base
+		tmp = 0
+		while a:
+			b = a.bit_length() - 1
+			if b in reduced_base:
+				a ^= reduced_base[b]
+				tmp ^= how[b]
+			else:
+				reduced_base[b] = a
+				how[b] = tmp | (1 << len(base))
+				base[b] = a
+				break
 
 def s_lr(l,r,pow=1):
 	if l>r:return 0
