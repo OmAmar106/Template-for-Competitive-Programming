@@ -65,9 +65,9 @@ This repository contains a collection of Python,CPP code snippets and templates,
     - **Segment Tree(Segment Point)**: Segment Tree with point updates.
     - **Segment Tree Recursive(RecSegTree)**: Lazy Recursive Segment Tree. (Easier to modify but slower)
     - **Convex Hull(hull)**: Convex Hull, with three different implementations.
-        - **First**: Need to define the max values of ai, bi (N).
-        - **Second**: Need to define range of operations (log N).
-        - **Third**: Need to define number of lines.
+        - **Convex Hull**: Need to define the max values of ai, bi (N).
+        - **CHT**: Lines must come in Increasing order.
+        - **LiChao**: Need to define range of query (log N). (Ideal)
     - **BitArray**: Bitarray.
     - **Combinatorics(pnc)**: Combinatorics.
         - **fac**: Factorial
