@@ -54,6 +54,11 @@ def eularian(n):
 			A[i][j] = ((j+1)*A[i-1][j]+(i-j)*A[i-1][j-1])%MOD
 	return A
 
+def cayley(n,k=1):
+	# number of labelled forest with k components and n nodes
+	# such that the first k vertices are in different components
+	return k*pow(n,n-k-1,MOD)
+
 class Factorial:
 	def __init__(self, N, mod):
 		assert(N<mod)
