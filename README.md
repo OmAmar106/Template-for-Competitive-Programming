@@ -192,7 +192,14 @@ This repository contains a collection of Python,CPP code snippets and templates,
         - **MCMF**: To be used when the flow in between edges is non constant, O(F E V)
         - **Hungarian**: To be used when flow is constant, and you have a cost matrix O(n3)
     - **2-D Prefix Sum (Prefix 2D)**: 2D prefix class for matrix with query function
-
+    - **RSK Correspondence(RSK)**:
+        - **Partitions**: Generates integer partitions in non-increasing order.
+        - **Young Diagram Operations**: Conjugate, transpose, hook lengths, Durfee square, containment and self-conjugacy.
+        - **Standard Young Tableaux**: Counts standard Young tableaux using the Hook Length Formula.
+        - **RSK Shape Counting**: Counts permutations corresponding to a given Young diagram using the Robinson-Schensted correspondence.
+        - **LIS/LDS Counting**: Counts permutations with exact, at most, or at least LIS/LDS lengths.
+        - **LIS/LDS Distributions**: Computes the number of permutations grouped by their LIS or LDS lengths.
+        - **Greene's Theorem**: Computes maximum union sizes of disjoint increasing or decreasing subsequences.
 - **CPP**:
     The repository includes the following code snippets in the CPP version:
 
