@@ -79,7 +79,7 @@ MATI = lambda x : [list(map(int, sys.stdin.readline().split())) for _ in range(x
 #Grapth7(bridges): graph_dmgt, FWHT(^,|,&): fwht, Graph8(centr_decom): graph_decom, DpOptimize(knth,dnc): dpopt
 #2D-SegmentTree: seg2d, MaxFlow(MinCut,Dinic,HLPP): graphflow, MaxMatching(Kuhn,Hopcroft): graphmatch
 #Segment Tree(Node): SegmentNode, mcmf: mcmf, pref2d: pref2d, RecSegTree: SegmentTreeRec, AVL sortedlist: asortl
-#bwt: bwt, linalg: linalg, LCT: lct, Rollback/Par DSU: rbdsu
+#bwt: bwt, linalg: linalg, LCT: lct, Rollback/Par DSU: rbdsu, rsk: rsk
 #Template : https://github.com/OmAmar106/Template-for-Competetive-Programming
 #if os.environ.get('LOCAL'):sys.stdin = open(r'input.txt', 'r');sys.stdout = sys.stderr = open(r'output.txt','w')
 #if os.environ.get('LOCAL'):import hashlib;print('Hash Value :',hashlib.md5(open(__file__, 'rb').read()).hexdigest());
