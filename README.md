@@ -48,6 +48,8 @@ This repository contains a collection of Python,CPP code snippets and templates,
         - **discrete_sqrt_zero**: Finds all solutions to x^2 = 0 (mod p^k).
         - **discrete_sqrt_prime**: Finds all square roots modulo a prime power.
         - **discrete_sqrt**: Finds all square roots modulo an arbitrary positive integer using CRT.
+        - **jacobi**: Computes the Jacobi symbol (a/n) for odd n > 0 in O(log n).
+        - **is_square**: Checks if a is a square modulo an odd prime p.
     - **Number Theory 5(nummat)**:
         - **Transpose**: Transpose.
         - **matmul**: Matrix Multiplication.

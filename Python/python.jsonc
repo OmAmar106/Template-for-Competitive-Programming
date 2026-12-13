@@ -6051,7 +6051,27 @@
             "\t\tans = nans",
             "\t\tmans *= pk",
             "\t\tit = jt",
-            "\treturn sorted(ans)"
+            "\treturn sorted(ans)",
+            "",
+            "def jacobi(a,MOD):",
+            "\t# returns jacobi symbol",
+            "\t# 0: MOD divides a",
+            "\t# 1: if a is a non zero square mod MOD",
+            "\t# -1 if it isn't a square",
+            "\tn,t = MOD,1",
+            "\twhile a:",
+            "\t\twhile not a & 1:",
+            "\t\t\ta >>= 1",
+            "\t\t\tif n&7==3 or n&7==5:",
+            "\t\t\t\tt = -t",
+            "\t\ta,n = n,a",
+            "\t\tif a&3==3 and n&3==3:",
+            "\t\t\tt = -t",
+            "\t\ta %= n",
+            "\treturn t if n==1 else 0",
+            "",
+            "def is_square(a,MOD):",
+            "\treturn jacobi(a,MOD)!=-1"
         ],
         "description": "Number_Theory_Rare_2 implementation"
     }
