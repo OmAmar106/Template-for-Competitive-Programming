@@ -134,3 +134,23 @@ def discrete_sqrt(a,m):
 		mans *= pk
 		it = jt
 	return sorted(ans)
+
+def jacobi(a,MOD):
+	# returns jacobi symbol
+	# 0: MOD divides a
+	# 1: if a is a non zero square mod MOD
+	# -1 if it isn't a square
+	n,t = MOD,1
+	while a:
+		while not a & 1:
+			a >>= 1
+			if n&7==3 or n&7==5:
+				t = -t
+		a,n = n,a
+		if a&3==3 and n&3==3:
+			t = -t
+		a %= n
+	return t if n==1 else 0
+
+def is_square(a,MOD):
+	return jacobi(a,MOD)!=-1
