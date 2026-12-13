@@ -41,7 +41,14 @@ This repository contains a collection of Python,CPP code snippets and templates,
         - **composite_crt**: Chinese Remainder Theorem. **
         - **phi**: Computes Phi(n) for all n. **
         - **phi_large**: Computes Phi(n) in O(count(prime factors)).
-    - **Number Theory 4(nummat)**:
+    - **Number Theory 4(numrare2)**:
+        - **tonelli_shanks**: Finds square roots modulo a prime.
+        - **generalized_tonelli_shanks**: Finds square roots modulo an odd prime power.
+        - **discrete_sqrt_2**: Finds square roots modulo a power of 2.
+        - **discrete_sqrt_zero**: Finds all solutions to x^2 = 0 (mod p^k).
+        - **discrete_sqrt_prime**: Finds all square roots modulo a prime power.
+        - **discrete_sqrt**: Finds all square roots modulo an arbitrary positive integer using CRT.
+    - **Number Theory 5(nummat)**:
         - **Transpose**: Transpose.
         - **matmul**: Matrix Multiplication.
         - **matpow**: Power of a matrix.
