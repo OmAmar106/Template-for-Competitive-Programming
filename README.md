@@ -97,6 +97,7 @@ This repository contains a collection of Python,CPP code snippets and templates,
         - **beggar**: number of ways to choose k elements >= 0 such that their sum is n
         - **eularian_number**: number of ways a permutation of n numbers has exactly k ascents (p[i]<p[i+1]) or k descents(p[i]>p[i+1]) or k excedances (p[i]>i)
         - **cayley's formula**: number of labeled forests on n vertices with k connected components where nodes 1,2,...,k are in different components
+        - **cayley's generalized formula**: Number of trees that can be created given k components each with their size by combining them
     - **Diophantine Equation(dpheq)**: Solving Linear Equation.
     - **Disjoint Set Union(DSU)**: Also has the Union Find implementation.
     - **Geometry**:
