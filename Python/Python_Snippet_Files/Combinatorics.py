@@ -57,7 +57,16 @@ def eularian(n):
 def cayley(n,k=1):
 	# number of labelled forest with k components and n nodes
 	# such that the first k vertices are in different components
-	return k*pow(n,n-k-1,MOD)
+	return k*pow(n,n-k-1,MOD) %MOD
+
+def cayley_generalized(subtrees):
+	# bunch of subtree, total number of
+	# ways to connect these
+	ways = pow(sum(subtrees),len(subtrees)-2,MOD)
+	for i in subtrees:
+		ways *= i
+		ways %= MOD
+	return ways
 
 class Factorial:
 	def __init__(self, N, mod):
