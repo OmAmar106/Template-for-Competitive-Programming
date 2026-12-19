@@ -64,6 +64,9 @@ This repository contains a collection of Python,CPP code snippets and templates,
         - **s_lr**: Computer Summation of i**power for l<=i<=r, given power<=3
         - **berlekamp_massey**: Finds the shortest linear recurrence for a given sequence in O(n^2).
         - **linear_rec**: Computes the k-th term of a linear recurrence in O(L^2 log k) using polynomial exponentiation.
+    - **Linear Algebra 2**:
+        - **Interpolate**: Given k+1 points ((xi,f(xi))) of a polynomial of k degree, it returns the coeffecients c0,c1,...,ck
+        - **Lagrange Interpolation (bad)**: Given k+3 points (f(xi)) of a polynomial of k degree with atmost one error, it returns the index of the point with the error
     - **Sparse Table**: Sparse Table.
     - **SegmentTree(SegmentNode)**: Has Nodes, easier to update.
     - **SegmentTree(SegmentOther)**: Lazy Propogated Segment Tree for all operations.
