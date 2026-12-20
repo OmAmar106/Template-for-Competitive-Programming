@@ -675,7 +675,7 @@
             "\treturn factors"
         ],
         "description": "numtheory implementation"
-    },    
+    },
     "Number_Theory_Rare": {
         "prefix": "numrare",
         "body": [
@@ -794,9 +794,43 @@
             "\tfor i in prime_factors:",
             "\t\tif val%i==0:",
             "\t\t\tans -= (ans//i)",
-            "\treturn ans"
+            "\treturn ans",
+            "",
+            "def mobius_sieve(N):",
+            "\t# 1 if n==1",
+            "\t# 0 if n has a squared prime factor",
+            "\t# (-1)^k if n is a factor of k distinct primes",
+            "\tmu = [0]*(N+1)",
+            "\tmu[1] = 1",
+            "\tis_comp = [False]*(N+1)",
+            "\tprimes = []",
+            "\tfor i in range(2,N+1):",
+            "\t\tif not is_comp[i]:",
+            "\t\t\tprimes.append(i)",
+            "\t\t\tmu[i] = -1",
+            "\t\tfor p in primes:",
+            "\t\t\tip = i*p",
+            "\t\t\tif ip>N:",
+            "\t\t\t\tbreak",
+            "\t\t\tis_comp[ip] = True",
+            "\t\t\tif i%p==0:",
+            "\t\t\t\tmu[ip] = 0",
+            "\t\t\t\tbreak",
+            "\t\t\tmu[ip] = -mu[i]",
+            "\treturn mu",
+            "",
+            "def mobius_invert(g, N, mu):",
+            "\t# if g(n) = sum f(d) over all d|n",
+            "\t# then f(n) = sum mu(n//d)*g(d) over all d|n",
+            "\tf = [0]*(N+1)",
+            "\tfor d in range(1,N+1):",
+            "\t\tif g[d]==0:",
+            "\t\t\tcontinue",
+            "\t\tfor m in range(d,N+1,d):",
+            "\t\t\tf[m] += mu[m//d]*g[d]",
+            "\treturn f"
         ],
-        "description": "numrare implementation"
+        "description": "Number_Theory_Rare implementation"
     },
     "Matrix": {
         "prefix": "nummat",

@@ -41,6 +41,8 @@ This repository contains a collection of Python,CPP code snippets and templates,
         - **composite_crt**: Chinese Remainder Theorem. **
         - **phi**: Computes Phi(n) for all n. **
         - **phi_large**: Computes Phi(n) in O(count(prime factors)).
+        - **mobius_sieve**: Computes the Mobius function mu(n) for all n up to N in O(N) (mu(1)=1, 0 if n has a squared prime factor, (-1)^k if n is a product of k distinct primes).
+        - **mobius_invert**: Given g(n)=sum of f(d) over all d|n, recovers f(n)=sum of mu(n/d)*g(d) over all d | n, for all n up to N in O(N log N).
     - **Number Theory 4(numrare2)**:
         - **tonelli_shanks**: Finds square roots modulo a prime.
         - **generalized_tonelli_shanks**: Finds square roots modulo an odd prime power.
