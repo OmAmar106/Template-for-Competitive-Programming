@@ -114,3 +114,37 @@ def phi_large(val,prime_factors):
 		if val%i==0:
 			ans -= (ans//i)
 	return ans
+
+def mobius_sieve(N):
+	# 1 if n==1
+	# 0 if n has a squared prime factor
+	# (-1)^k if n is a factor of k distinct primes
+	mu = [0]*(N+1)
+	mu[1] = 1
+	is_comp = [False]*(N+1)
+	primes = []
+	for i in range(2,N+1):
+		if not is_comp[i]:
+			primes.append(i)
+			mu[i] = -1
+		for p in primes:
+			ip = i*p
+			if ip>N:
+				break
+			is_comp[ip] = True
+			if i%p==0:
+				mu[ip] = 0
+				break
+			mu[ip] = -mu[i]
+	return mu
+
+def mobius_invert(g, N, mu):
+	# if g(n) = sum f(d) over all d|n
+	# then f(n) = sum mu(n//d)*g(d) over all d|n
+	f = [0]*(N+1)
+	for d in range(1,N+1):
+		if g[d]==0:
+			continue
+		for m in range(d,N+1,d):
+			f[m] += mu[m//d]*g[d]
+	return f
