@@ -254,6 +254,7 @@ This repository contains a collection of Python,CPP code snippets and templates,
         - **Hopcroft Karp Algorithm**: E*root(V) - Maximal Bipartite Matching
     - **HLD**: HLD
     - **FWTH**: FWHT
+    - **Link Cut Tree**: LCT
 
 - **Kotlin**:
     The repository includes the following code snippets in the Kotlin version:

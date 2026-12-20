@@ -35,5 +35,8 @@
 23. stoll(string) : converts strong to long long
 24. to_string(num) : converts number to string
 25. In treap, need to do Node* st1 = new Node(st[0]);, since function expects pointer
+26. For setting precision : cout<<setprecision(10)<<ans;
+27. bitset<40> b; : In bitset, size must be a constant decided at compile time
+28. .set() .reset() .count() .any() << & | ...  
 
 n. Be happy with your faster code :) 
