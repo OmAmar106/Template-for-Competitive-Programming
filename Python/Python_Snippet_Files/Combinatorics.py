@@ -27,15 +27,6 @@ def partition(n,k):
 	if n==0:return 1
 	return 1 if n==1 else partition(n,k-1)+partition(n-k,k)
 
-def eularian_number(n):
-	# eularian number (n,k) ->
-	# permutation of length n with k ascents or k descents or k excedances
-	# ascents -> p[i]<p[i+1]
-	# descents -> p[i]>p[i+1]
-	# excedances -> p[i]>i
-	A = [[0]*(n+1) for i in range(n+1)]
-	A[0][0] = 1
-
 	for i in range(1,n+1):
 		for j in range(i):
 			A[i][j] = ((j+1)*A[i-1][j]+(i-j)*A[i-1][j-1])%MOD
