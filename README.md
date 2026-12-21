@@ -52,6 +52,7 @@ This repository contains a collection of Python,CPP code snippets and templates,
         - **discrete_sqrt**: Finds all square roots modulo an arbitrary positive integer using CRT.
         - **jacobi**: Computes the Jacobi symbol (a/n) for odd n > 0 in O(log n).
         - **is_square**: Checks if a is a square modulo an odd prime p.
+        - **lucy_dp**: returns small[v] = pie(v) and large[i] = pie(n//i) where pie(x) = number of prime less than x in n^(3/4) log n
     - **Number Theory 5(nummat)**:
         - **Transpose**: Transpose.
         - **matmul**: Matrix Multiplication.
