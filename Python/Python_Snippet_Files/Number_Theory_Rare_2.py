@@ -154,3 +154,20 @@ def jacobi(a,MOD):
 
 def is_square(a,MOD):
 	return jacobi(a,MOD)!=-1
+
+def lucy_dp(n):
+	# return small[v] = pi(v), large[i] = pi(n // i)
+	r = math.isqrt(n)
+	small = [v-1 for v in range(r+1)]
+	large = [0] + [n//i-1 for i in range(1,r+1)]
+	for p in range(2,r+1):
+		if small[p]==small[p-1]:
+			continue
+		pc = small[p-1]
+		q = p*p
+		for i in range(1,min(r,n//q)+1):
+			d = i*p
+			large[i] -= (large[d] if d<=r else small[n//d])-pc
+		for v in range(r,q-1,-1):
+			small[v] -= small[v//p]-pc
+	return small, large
