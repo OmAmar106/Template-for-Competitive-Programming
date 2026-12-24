@@ -49,7 +49,7 @@ n=2*10**5
 MX= 10**9
 A = create_hack(1,MX,n)
 print(1)
-print(n,n)
+print(n)
 print(*A,sep=' ')
 
 # print(max(A),min(A))
