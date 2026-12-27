@@ -67,10 +67,9 @@ LII_1 = lambda : list(map(lambda x:int(x)-1, sys.stdin.readline().split()))
 LII_C = lambda x : list(map(x, sys.stdin.readline().split()))
 MATI = lambda x : [list(map(int, sys.stdin.readline().split())) for _ in range(x)]
 
-base = os.path.dirname(os.path.abspath(__file__))
+base = os.environ.get("CP_DIR", os.path.expanduser("~/CP"))
 sys.stdin  = open(os.path.join(base, "input.txt"), "r")
-sys.stdout = open(os.path.join(base, "output.txt"), "w")
-sys.stderr = open(os.path.join(base, "error.txt"), "w")
+sys.stdout = sys.stderr = open(os.path.join(base, "output.txt"), "w")
 
 start = time.time()
 
