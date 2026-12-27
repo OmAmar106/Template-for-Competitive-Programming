@@ -119,12 +119,12 @@ vi LII(int n){vi a(n);cin>>a;return a;}
 int rnd(int l,int r){return uniform_int_distribution<int>(l,r)(rng);}
 
 // String hashing: sh/shclass, Number: numtheory, SparseTable: SparseTable, SortedList: sortl
-// Segment Tree(lazy propogation): SegmentTree, Merge Sort Tree: sorttree, Trie/Treap: Tries
+// Segment Tree(lazy propogation): SegmentTree, Merge Sort Tree: sorttree, Trie: Tries
 // binary indexed tree: BIT, Segment Tree(point updates): SegmentPoint, Convex Hull: hull
 // Combinatorics: pnc, Diophantine Equations: dpheq, Graphs: graphs, Centroid Decomp.: graph_decom
 // Persistent Segment Tree: perseg, FreqGraphs: bgraph, GrapthOth: graphoth, DSU: DSU, FFT:fft
 // Rollback/Par DSU: rbdsu, treap: treap, graphflow(mat_match): graphflow, Persistent Seg Tree: perseg
-// Segment Tree(Nodes): SegmentNode, HLD: hld, fwht: fwht
+// Segment Tree(Nodes): SegmentNode, HLD: hld, fwht: fwht, lct: lct
 // Template : https://github.com/OmAmar106/Template-for-Competetive-Programming
 
 void solve() {
